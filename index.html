@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavya Ved - Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles */
+        :root {
+            --netflix-red: #e50914;
+            --netflix-black: #141414;
+            --netflix-dark-grey: #181818;
+            --netflix-light-grey: #b3b3b3;
+            --font-display: 'Bebas Neue', sans-serif; /* For big numbers */
+            --font-body: 'Manrope', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--netflix-black);
+            color: white;
+            overflow-x: hidden;
+            overflow-y: hidden; /* Hide scrollbar initially for entry screen */
+            padding-top: 0;
+        }
+
+        /* --- ENTRY SCREEN --- */
+        #entry-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #141414;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .entry-title { font-size: 3.5rem; font-weight: 400; margin-bottom: 3rem; }
+        .profile-container { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 4rem; }
+        .profile-box { width: 150px; cursor: pointer; text-align: center; }
+        .profile-icon {
+            width: 150px; height: 150px; border-radius: 4px; margin-bottom: 1rem;
+            position: relative; transition: transform 0.2s, border 0.2s;
+            display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+        .profile-box:hover .profile-icon { transform: scale(1.05); border: 3px solid white; }
+        .profile-name { color: grey; font-size: 1.2rem; transition: color 0.2s; }
+        .profile-box:hover .profile-name { color: white; }
+        .grad-1 { background: linear-gradient(135deg, #e50914, #b20710); } 
+        .grad-2 { background: linear-gradient(135deg, #ff00cc, #333399); } 
+        .grad-3 { background: linear-gradient(135deg, #6a11cb, #2575fc); } 
+        .grad-4 { background: linear-gradient(135deg, #1d976c, #93f9b9); } 
+        .grad-5 { background: linear-gradient(135deg, #00c6ff, #0072ff); } 
+        .face { width: 60%; height: 60%; position: relative; }
+        .eye { position: absolute; width: 15px; height: 15px; background: white; border-radius: 50%; top: 30%; }
+        .eye.left { left: 15%; }
+        .eye.right { right: 15%; }
+        .mouth { position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); width: 60%; height: 20px; border-bottom: 3px solid white; border-radius: 0 0 50% 50%; }
+        .btn-entry { border: 1px solid grey; color: grey; padding: 10px 30px; letter-spacing: 2px; text-transform: uppercase; background: transparent; transition: all 0.3s; }
+        .btn-entry:hover { border-color: white; color: white; }
+
+        /* --- NAV BAR --- */
+        .netflix-navbar {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            padding: 20px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .brand-logo { color: var(--netflix-red); font-weight: 900; font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--netflix-light-grey); }
+        .nav-icons { display: flex; align-items: center; gap: 20px; font-size: 1.2rem; }
+        .nav-avatar { width: 32px; height: 32px; border-radius: 4px; background: linear-gradient(135deg, #6a11cb, #2575fc); display: flex; align-items: center; justify-content: center; }
+        .nav-avatar .face { width: 70%; height: 70%; }
+        .nav-avatar .eye { width: 4px; height: 4px; }
+        .nav-avatar .mouth { border-width: 1px; height: 5px; }
+
+        /* --- SHARED TAB/FOOTER STYLES --- */
+        .page-footer-nav {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            border-top: 1px solid #404040;
+            padding-top: 20px;
+            padding-bottom: 40px;
+            margin-top: auto; /* Push to bottom if flex container */
+            width: 100%;
+        }
+
+        .tab-item {
+            padding: 10px 0;
+            color: #808080;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .tab-item:hover { color: white; }
+        
+        .tab-item.active {
+            color: white;
+            font-weight: 900;
+        }
+
+        .tab-item.active::before {
+            content: '';
+            position: absolute;
+            top: -21px; /* Positions line exactly on the border-top of container */
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--netflix-red);
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+        }
+
+        /* --- SECTION 1: HERO / OVERVIEW --- */
+        .hero-details-container {
+            padding-top: 100px;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hero-content { position: relative; z-index: 1; padding: 0; flex-grow: 1; width: 100%; }
+        .hero-portrait { width: 100%; height: 100%; min-height: 80vh; border-radius: 0; box-shadow: none; background-color: #333; object-fit: cover; }
+        .original-tag { font-weight: 800; font-size: 2.5rem; line-height: 1; text-transform: uppercase; font-family: 'Arial Black', sans-serif; margin-bottom: 5px; }
+        .main-title { font-size: 5rem; font-weight: 900; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: -2px; }
+        .bio-text { font-size: 32px; line-height: 1.4; color: #fff; margin-bottom: 3rem; font-weight: 300; max-width: 900px; }
+
+
+        /* --- SECTION 2: PROJECTS (WORK) --- */
+        .projects-section {
+            min-height: 100vh;
+            background-color: var(--netflix-black);
+            position: relative;
+            padding-top: 120px; /* Space for navbar */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            width: 100%; /* Ensure full width */
+        }
+
+        /* Background Flower Effect - UPDATED TO IMAGE */
+        .bg-flower {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            /* Random flower background placeholder */
+            background: url('public/work background pic.png') no-repeat center center;
+            background-size: cover;
+            opacity: 0.9; /* Subtle effect */
+            filter: blur(1px); /* Artistic blur */
+            z-index: 0;
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 90%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 90%);
+        }
+
+        .projects-content {
+            position: relative;
+            z-index: 2;
+            padding: 0; /* Full width */
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Center vertically if needed */
+            width: 100%;
+        }
+
+        .projects-header {
+            padding: 0 5%; /* Keep text aligned */
+            margin-bottom: 20px;
+        }
+
+        .projects-header h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .projects-header p {
+            font-size: 1.1rem;
+            color: #ccc;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-view-work {
+            background-color: white;
+            color: black;
+            font-weight: bold;
+            padding: 10px 25px;
+            border-radius: 4px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        .btn-view-work:hover { transform: scale(1.05); color: black; background-color: #ddd; }
+
+        /* Top 10 Card Layout */
+        .top-10-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 50px 0; /* Full width scroll area */
+            align-items: center;
+            /* Hide Scrollbar */
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        
+        /* Spacers for full-width scroll alignment */
+        .top-10-container::before { content: ''; min-width: 5%; height: 1px; flex-shrink: 0; }
+        .top-10-container::after { content: ''; min-width: 5%; height: 1px; flex-shrink: 0; }
+
+        .top-10-container::-webkit-scrollbar { display: none; }
+
+        .project-item-wrapper {
+            display: flex;
+            align-items: center;
+            position: relative;
+            min-width: 300px; /* Adjust based on card size */
+        }
+
+        /* The Giant Number */
+        .rank-number {
+            font-family: var(--font-display);
+            font-size: 18rem; /* Increased from 14rem */
+            line-height: 1;
+            font-weight: 900;
+            
+            /* UPDATED FOR VISIBILITY */
+            color: var(--netflix-black); /* Fill matches background */
+            -webkit-text-stroke: 4px #a3a3a3; /* Light grey stroke for visibility */
+            
+            position: relative;
+            z-index: 1;
+            margin-right: -25px; /* Increased negative margin */
+            transform: scaleY(1.1); /* Stretch slightly */
+            
+            /* Text shadow for even better lift */
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* The Card */
+        .project-card-netflix {
+            width: 300px; /* Increased from 220px */
+            height: 440px; /* Increased from 320px */
+            background-color: #333;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .project-card-netflix:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .project-card-netflix img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-title-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px 10px 10px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .project-card-netflix:hover .project-title-overlay { opacity: 1; }
+
+        /* --- SECTION 3: RESUME STYLES --- */
+        .resume-section {
+            min-height: 100vh;
+            background-color: var(--netflix-black);
+            position: relative;
+            padding-top: 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resume-bg-flower {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: url('public/resume background pic.png') no-repeat center center;
+            background-size: cover;
+            opacity: 0.9; 
+            filter: blur(1px);
+            z-index: 0;
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 90%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 90%);
+        }
+        
+        .resume-container {
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 5%;
+            padding-bottom: 40px;
+        }
+
+        .resume-title {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            /* Subtle shadow to match the clean look */
+            text-shadow: 3px 3px 0px #333; 
+        }
+
+        .resume-box {
+            border: 1px solid white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: transparent; 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .resume-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            background: rgba(30, 30, 30, 0.8);
+        }
+
+        .resume-category {
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .resume-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .resume-item:last-child { margin-bottom: 0; }
+
+        .resume-details strong {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .resume-subtext {
+            color: #ccc;
+            display: block;
+            margin-top: 2px;
+            font-weight: 300;
+        }
+
+        .resume-date {
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .resume-title { font-size: 3rem; }
+            .resume-item { flex-direction: column; gap: 5px; }
+            .resume-date { text-align: left; color: #aaa; font-size: 0.95rem; }
+        }
+
+        /* --- SECTION 4: CONTACT --- */
+        .contact-section {
+            min-height: 100vh;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .contact-title {
+            font-style: italic;
+            font-weight: 900;
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            /* text-transform: none; -> Allow default or uppercase if needed, image looks normal/mixed case but bold italic */
+        }
+
+        .contact-box {
+            border: 1px solid #800000; /* Dark red outline */
+            box-shadow: 0 0 5px rgba(128, 0, 0, 0.5);
+            background-color: transparent;
+            padding: 15px 25px;
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        
+    </style>
+</head>
+<body id="home-body">
+
+    <!-- ENTRY SCREEN -->
+    <div id="entry-screen">
+        <h1 class="entry-title">Who's watching?</h1>
+        <div class="profile-container">
+            <div class="profile-box"><div class="profile-icon grad-1"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div><div class="profile-name"></div></div>
+            <div class="profile-box"><div class="profile-icon grad-2"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div><div class="profile-name"></div></div>
+            <div class="profile-box" onclick="enterSite()">
+                <div class="profile-icon grad-3"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth" style="height: 25px; border-bottom: 4px solid white;"></div></div></div>
+                <div class="profile-name" style="color: white; font-weight: bold;">Bhavvs</div>
+            </div>
+            <div class="profile-box"><div class="profile-icon grad-4"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div><div class="profile-name"></div></div>
+            <div class="profile-box"><div class="profile-icon grad-5"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div><div class="profile-name"></div></div>
+        </div>
+        <button class="btn btn-entry" onclick="enterSite()">Enter Portfolio</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" style="opacity: 0; transition: opacity 1s;">
+
+        <!-- Navbar -->
+        <nav class="netflix-navbar">
+            <div class="d-flex align-items-center gap-4">
+                <a href="#" class="brand-logo">BHAVYA VED</a>
+               
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="nav-links d-none d-md-flex">
+                    <a href="https://www.instagram.com/bhavyaved_/" target="_blank">Instagram</a>
+                    <a href="https://www.linkedin.com/in/bhavyaved" target="_blank">LinkedIn</a>
+                </div>
+                <div class="nav-icons text-white">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="nav-avatar"><div class="face"><div class="eye left" style="background:white;"></div><div class="eye right" style="background:white;"></div><div class="mouth" style="border-color:white;"></div></div></div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE 1: OVERVIEW (About Me) -->
+        <div id="overview" class="hero-details-container container-fluid section-track">
+            <!-- <div class="hero-bg-shadow" style="position: absolute; top: 0; left: 0; width: 30%; height: 100%; background: linear-gradient(to right, #000 0%, transparent 100%); z-index: 0;"></div> -->
+            <div class="hero-content">
+                <div class="row w-100 m-0">
+                    <div class="col-lg-5 p-0 position-relative text-center">
+                        <!-- Portrait Placeholder -->
+                        <img src="public/about background pic.png" alt="Bhavya Ved" class="hero-portrait">
+                        
+                        <!-- Gradient Fade on the Right Edge -->
+                        <div style="position: absolute; top: 0; right: 0; width: 20%; height: 100%; background: #0B0B0B; z-index: 1;"></div>
+
+                        <div style="position: absolute; bottom: 20px; left: 40%; transform: translateX(-50%); text-shadow: 2px 2px 4px rgba(0,0,0,0.8); width: 100%; z-index: 2;">
+                            <h2 class="original-tag text-white">BHAVYA'S <span class="fw-light">ORIGINAL</span></h2>
+                            <p style="font-size: 0.9rem; color: #ddd;">Genre: Design • Illustration • Branding</p>
+                            <div style="color: var(--netflix-red);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 d-flex flex-column justify-content-center ps-5 pe-5 py-5">
+                        <h1 class="main-title">ABOUT ME</h1>
+                        <p class="bio-text">
+                            <em>
+                                I am a second-year Communication Design student with a strong passion for art, creativity, and visual
+storytelling. Skilled in concept development, design thinking, and digital tools such as Adobe Photoshop,
+Illustrator, and InDesign, I bring innovation, attention to detail, and a keen aesthetic sensibility to every project.
+With strong collaborative and communication skills, I thrive in team environments and am committed to
+building a professional career in design by combining creativity with strategic problem-solving while
+continuously exploring emerging trends and techniques.
+                            </em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FOOTER NAV FOR OVERVIEW -->
+            <div class="container">
+                <div class="page-footer-nav">
+                    <a href="#overview" class="tab-item active">Overview</a>
+                    <a href="#work" class="tab-item">Work</a>
+                    <a href="#resume" class="tab-item">Resume</a>
+                    <a href="#contact" class="tab-item">Contact</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: WORK (My Projects) -->
+        <section id="work" class="projects-section section-track">
+            <!-- Background Flower Effect -->
+            <div class="bg-flower"></div>
+
+            <div class="projects-content">
+                <div class="projects-header">
+                    <h1>My Projects</h1>
+                    <p>A curated mix of my creative journey — from early experiments before design school to projects from my first year of college. Each one marks a step in shaping my visual voice.</p>
+                    <button class="btn-view-work">
+                        <i class="fas fa-play"></i> View My Work
+                    </button>
+                </div>
+
+                <!-- Horizontal Scroll Container -->
+                <div class="top-10-container">
+                    
+                    <!-- Item 1 -->
+                    <div class="project-item-wrapper">
+                        <div class="rank-number">1</div>
+                        <div class="project-card-netflix" onclick="window.location.href='project.html?id=1'">
+                            <img src="public/poster 1.png" />
+                            <div class="project-title-overlay">
+                                <h5>Denim Recycle</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="project-item-wrapper">
+                        <div class="rank-number">2</div>
+                        <div class="project-card-netflix" onclick="window.location.href='project.html?id=2'">
+                            <img src="public/poster 2.png" alt="Project 2">
+                            <div class="project-title-overlay">
+                                <h5>Typography</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="project-item-wrapper">
+                        <div class="rank-number">3</div>
+                        <div class="project-card-netflix" onclick="window.location.href='project.html?id=3'">
+                            <img src="public/poster 3.png" alt="Project 3">
+                            <div class="project-title-overlay">
+                                <h5>Ek Kahaani</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="project-item-wrapper">
+                        <div class="rank-number">4</div>
+                        <div class="project-card-netflix" onclick="window.location.href='project.html?id=4'">
+                            <img src="public/poster 4.png" alt="Project 4">
+                            <div class="project-title-overlay">
+                                <h5>Rebranding</h5>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Removed 5th Item as requested -->
+
+                </div>
+            </div>
+
+            <!-- FOOTER NAV FOR WORK (Work Highlighted) -->
+            <div class="container">
+                <div class="page-footer-nav">
+                    <a href="#overview" class="tab-item">Overview</a>
+                    <a href="#work" class="tab-item active">Work</a> <!-- ACTIVE HERE -->
+                    <a href="#resume" class="tab-item">Resume</a>
+                    <a href="#contact" class="tab-item">Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Placeholder for Resume/Contact to allow scrolling -->
+        <!-- PAGE 3: RESUME -->
+        <section id="resume" class="resume-section section-track">
+            <!-- Resume Background -->
+            <div class="resume-bg-flower"></div>
+
+            <div class="resume-container">
+                <h1 class="resume-title">MY RESUMÉ</h1>
+
+                <!-- Education -->
+                <div class="resume-box">
+                    <div class="resume-category">EDUCATION:</div>
+                    
+                    <div class="resume-item">
+                        <div class="resume-details">
+                            <strong>ATLAS Skilltech University</strong>
+                            <span class="resume-subtext">-Major in Communication Design</span>
+                        </div>
+                        <div class="resume-date">2024-2028</div>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-details">
+                            <strong>KJ Somaiya College of Arts & Commerce</strong>
+                        </div>
+                        <div class="resume-date">2022-2024</div>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-details">
+                            <strong>Udayachal Schools</strong>
+                        </div>
+                        <div class="resume-date">2013-2022</div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="resume-box">
+                    <div class="resume-category">EXPERIENCE:</div>
+                    <div class="resume-item">
+                        <div class="resume-details">
+                            <strong>Maddock Films Pvt Ltd</strong>
+                            <span class="resume-subtext">-Marketing & PR Intern</span>
+                        </div>
+                        <div class="resume-date">May 2025 - July 2025</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="resume-box">
+                    <div class="resume-category">SKILLS:</div>
+                    <div class="resume-item" style="display: block;">
+                        <div class="resume-details">
+                            <div class="mb-1"><strong>Adobe Creative Cloud</strong></div>
+                            <div class="mb-1"><strong>Canva</strong></div>
+                            <div><strong>Figma</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER NAV FOR RESUME -->
+            <div class="container mt-auto">
+                <div class="page-footer-nav">
+                    <a href="#overview" class="tab-item">Overview</a>
+                    <a href="#work" class="tab-item">Work</a>
+                    <a href="#resume" class="tab-item active">Resume</a>
+                    <a href="#contact" class="tab-item">Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: CONTACT -->
+        <section id="contact" class="contact-section section-track">
+             <div class="container d-flex flex-column align-items-center flex-grow-1 justify-content-center">
+                <h1 class="contact-title">Want to collaborate?</h1>
+                
+                <div class="contact-box">
+                    Contact Number : +91 9969176363
+                </div>
+                
+                <div class="contact-box">
+                    Personal Email : bhavyaved09@gmail.com
+                </div>
+
+                <div class="contact-box">
+                    University Email : bhavya.ved.bdes2028@atlasskilltech.university
+                </div>
+             </div>
+
+            <!-- FOOTER NAV FOR CONTACT -->
+            <div class="container mt-auto">
+                <div class="page-footer-nav">
+                    <a href="#overview" class="tab-item">Overview</a>
+                    <a href="#work" class="tab-item">Work</a>
+                    <a href="#resume" class="tab-item">Resume</a>
+                    <a href="#contact" class="tab-item active">Contact</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Entry Screen Logic
+        function enterSite() {
+            document.getElementById('entry-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('entry-screen').style.display = 'none';
+                document.getElementById('main-content').style.opacity = '1';
+                document.querySelector('.netflix-navbar').style.opacity = '1';
+                document.body.style.overflowY = 'auto'; 
+            }, 800);
+        }
+    </script>
+</body>
+</html>

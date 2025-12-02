@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --netflix-red: #e50914;
+            --font-body: 'Manrope', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: white;
+            font-family: var(--font-body);
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars for the player look */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Back Button */
+        .back-arrow {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            color: white;
+            font-size: 2rem;
+            z-index: 100;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .back-arrow:hover { transform: scale(1.1); color: #ddd; }
+
+        /* Main Content Area */
+        .player-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Project Image (Acting as the "Video") */
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Or cover, depending on preference. The design shows it fitting well. */
+            opacity: 0; /* Fade in */
+            animation: fadeIn 0.8s forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* Description Overlay Box */
+        .desc-overlay {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+            color: #000;
+            padding: 20px;
+            border-radius: 2px;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 500;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Player Controls (Bottom Bar) */
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #555;
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--netflix-red);
+            width: 65%; /* Static progress for the look */
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .progress-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--netflix-red);
+            border-radius: 50%;
+            position: absolute;
+            right: -8px;
+            top: -5px;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+
+        /* Control Icons & Title */
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .left-controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .play-btn { font-size: 2rem; cursor: pointer; }
+        .volume-btn { font-size: 1.5rem; cursor: pointer; }
+
+        .project-title-display {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-left: 20px;
+        }
+
+        .episode-tag {
+            font-weight: 300;
+            color: #ccc;
+            margin-right: 10px;
+        }
+
+        .right-controls {
+            display: flex;
+            gap: 20px;
+            font-size: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="index.html#work" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+
+    <div class="player-container">
+        <img id="main-image" src="" alt="Project View" class="project-image">
+
+        <!-- Description Box -->
+        <div class="desc-overlay" id="desc-box">
+            <p id="desc-text">Loading description...</p>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-bar-fill">
+                    <div class="progress-thumb"></div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="controls-row">
+                <div class="left-controls">
+                    <i class="fas fa-play play-btn"></i>
+                    <i class="fas fa-undo-10"></i>
+                    <i class="fas fa-redo-10"></i>
+                    <i class="fas fa-volume-up volume-btn"></i>
+                    
+                    <div class="project-title-display">
+                        <span class="episode-tag" id="ep-tag">E1:</span>
+                        <span id="proj-name">Project Name</span>
+                    </div>
+                </div>
+
+                <div class="right-controls">
+                    <i class="fas fa-closed-captioning"></i>
+                    <i class="fas fa-clone"></i> <!-- Subtitles/Layers icon lookalike -->
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data
+        const projects = {
+            '1': {
+                title: 'Denim Bag',
+                tag: 'E1',
+                image: 'public/work 1.png',
+                desc: 'Our assignment was to design and construct a functional and visually engaging bag using a unique tessellation pattern and sustainable materials, with a focus on creativity, modularity, and fashion-forward design.'
+            },
+            '2': {
+                title: 'Typography',
+                tag: 'E2',
+                image: 'public/work 2.png',
+                desc: 'A quick guide for design students and small biz owners to stop picking fonts just because they “look cool” and actually choose what fits the project. I turned my long booklet into a snappy infographic so it\'s easier to read and pin around campus.'
+            },
+            '3': {
+                title: 'Ek Kahaani',
+                tag: 'E3',
+                image: 'public/work 3.png',
+                desc: 'This project required retelling a story through 15 illustrated frames on an A1 sheet, supported by character sketches and a one-sentence script for each frame. The aim was to apply varied visual styles and narrative techniques explored during the semester to create a cohesive and engaging reinterpretation of the story.'
+            },
+            '4': {
+                title: 'Rebranding',
+                tag: 'E4',
+                image: 'public/work 4.png',
+                desc: 'This project focused on fully rebranding an NGO by redesigning its logo, color palette, visual identity, and merchandise. The goal was to create a cohesive, meaningful brand system that strengthens the NGO\'s communication, impact, and public presence.'
+            }
+        };
+
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id') || '1'; // Default to 1
+
+        const data = projects[projectId];
+
+        if (data) {
+            document.getElementById('main-image').src = data.image;
+            document.getElementById('desc-text').innerText = data.desc;
+            document.getElementById('ep-tag').innerText = data.tag + ':';
+            document.getElementById('proj-name').innerText = data.title;
+        } else {
+            document.getElementById('desc-text').innerText = 'Project not found.';
+        }
+
+    </script>
+</body>
+</html>
